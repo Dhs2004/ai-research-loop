@@ -331,6 +331,8 @@ img { display: block; max-width: 100%; }
 .library-card dl > div:last-child { border-bottom: 1px solid #ebe4f0; }
 .bench-lesson { margin-top: 1rem; padding: 1.05rem 1.25rem; background: #efe6f8; border: 1px solid #e6d9f3; border-radius: .78rem; }
 .bench-lesson p + p { margin-top: .32rem; color: #503c63; }
+.insight-grid { margin-top: 1.05rem; }
+.insight-grid .library-card p + p { margin-top: .64rem; }
 .review-notes { margin-top: 1.65rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; padding-top: 1rem; border-top: 1px solid #6e527f89; }
 .review-notes article { padding-block: .34rem; }
 .review-notes h3 { font-size: 1.18rem; line-height: 1.4; }
