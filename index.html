@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#130d1f">
+  <meta name="description" content="从 NaiveAI、Recursive 与 Apex Intelligence 的实际系统与实验出发，理解自动化 AI 研发和递归自我改进。">
+  <title>下一轮实验 · 当 AI 开始研发 AI</title>
+  <link rel="stylesheet" href="./site.css">
+  <script src="./site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="top" id="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#top"><i class="brand-mark" aria-hidden="true"></i><span>下一轮实验</span></a>
+      <nav aria-label="主导航"><a href="#overview">概览</a><a href="#systems">三条路线</a><a href="#benchmarks">基准手册</a><a href="#verification">验证机制</a></nav>
+      <a class="top-source" href="#sources">资料来源</a>
+    </div>
+    <div class="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <div class="dark-opening">
+      <section class="hero wrap" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> AI 研发与递归自我改进</p>
+          <h1 id="page-title">当 AI 开始<br>研发 <em>AI</em></h1>
+          <p class="hero-text">从提出假设、训练模型到验证结果，AI 正在接手越来越多的研究工作。三家团队的实验展示了，经过验证的发现如何进入下一轮研发。</p>
+          <div class="hero-actions"><a class="button primary" href="#systems">探索三条路线</a><a class="button outline" href="#rsi-example">看闭环示例</a></div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="halo"></div>
+          <img src="./research-loop.jpg" alt="" width="1536" height="1024" fetchpriority="high">
+          <div class="image-corner corner-a"></div><div class="image-corner corner-b"></div>
+        </div>
+      </section>
+      <div class="wrap routes" aria-label="研究团队">
+        <a href="#naive"><span class="route-icon route-naive" aria-hidden="true"></span><span><b>NaiveAI</b><small>AI-Centered R&amp;D</small></span></a>
+        <a href="#recursive"><span class="route-icon route-recursive" aria-hidden="true"></span><span><b>Recursive</b><small>Eureka Machine</small></span></a>
+        <a href="#apex"><span class="route-icon route-apex" aria-hidden="true"></span><span><b>Apex Intelligence</b><small>Apex Research</small></span></a>
+      </div>
+    </div>
+
+    <section class="paper overview" id="overview" aria-labelledby="overview-title">
+      <div class="wrap">
+        <div class="section-intro two-col">
+          <div><p class="eyebrow">概念框架</p><h2 id="overview-title">研究如何形成闭环</h2></div>
+          <p>看一项工作自动化到哪一步，可以问三个问题。谁决定下一轮实验？什么算有效结果？通过验证的改动会被用到哪里？</p>
+        </div>
+        <div class="level-grid">
+          <article class="level-card"><div class="level-art assist" aria-hidden="true"><i></i><i></i><i></i></div><p class="meta">AI-assisted Research</p><h3>AI 辅助研究</h3><p>人负责设计和推进研究，AI 协助检索资料、写代码或分析实验结果。</p><div class="level-end">下一轮由研究人员决定</div></article>
+          <article class="level-card"><div class="level-art automate" aria-hidden="true"><i></i><i></i><i></i></div><p class="meta">Automated AI Research</p><h3>自动化 AI 研究</h3><p>研究人员设定目标和约束，AI 提出假设、执行实验，并根据反馈选择下一步。</p><div class="level-end">实验结果驱动下一轮</div></article>
+          <article class="level-card level-feature"><div class="level-art recurse" aria-hidden="true"><i></i><i></i><i></i></div><p class="meta">Recursive Self-Improvement</p><h3>递归自我改进</h3><p>经验证的发现进入训练数据、算法或研发系统，后续研究使用改进后的模型或系统。</p><div class="level-end">改进进入下一轮研发系统</div></article>
+        </div>
+        <section class="rsi-example" id="rsi-example" aria-labelledby="rsi-example-title">
+          <header class="rsi-example-intro">
+            <div><p class="eyebrow">闭环演示</p><h3 id="rsi-example-title">AI 改进了自己的实验工具</h3></div>
+            <p>想象有一套研究系统，AI 提想法，实验工具排队、训练和评测。一起看它如何用第一轮发现改进这套工具，再带着改进做下一轮。以下数字和结果均为演示。</p>
+          </header>
+          <div class="tabs rsi-example-tabs" role="tablist" aria-label="逐步查看闭环示例">
+            <button type="button" id="rsi-start" role="tab" aria-controls="rsi-start-panel" aria-selected="true"><small>第一轮</small>发现瓶颈</button>
+            <button type="button" id="rsi-patch" role="tab" aria-controls="rsi-patch-panel" aria-selected="false" tabindex="-1"><small>改动写回</small>升级自己的工具</button>
+            <button type="button" id="rsi-next" role="tab" aria-controls="rsi-next-panel" aria-selected="false" tabindex="-1"><small>第二轮</small>用新工具再研究</button>
+            <button type="button" id="rsi-check" role="tab" aria-controls="rsi-check-panel" aria-selected="false" tabindex="-1"><small>独立复验</small>检查闭环</button>
+          </div>
+          <div class="rsi-panels">
+            <div class="rsi-panel" id="rsi-start-panel" role="tabpanel" aria-labelledby="rsi-start" tabindex="0">
+              <div><p class="meta">研究系统 v0</p><h4>每次试验都在重新准备同一批数据</h4><p>研究员给 AI 一张 GPU 和 4 小时，请它寻找更好的训练配方。AI 查看实验日志，发现每个候选都花 4 分钟重新处理同一批数据，随后花 8 分钟训练与评测。按这个节奏，4 小时能试 20 个候选。</p></div>
+              <aside class="rsi-callout"><b>这一轮找到的线索</b><p>训练配方在变，数据准备步骤却经常相同。它是研发系统自己每天都在重复做的工作。</p></aside>
+            </div>
+            <div class="rsi-panel" id="rsi-patch-panel" role="tabpanel" aria-labelledby="rsi-patch" tabindex="0">
+              <div><p class="meta">研究系统 v0 升级到 v1</p><h4>把验证过的办法装回自己的实验工具</h4><p>AI 写出数据准备缓存，让工具按数据版本和处理配置复用中间结果。验证人员核对新旧路径输出一致，并检查数据更新时会重新处理。通过验收后，这段代码合入研究系统自己的实验工具。</p></div>
+              <aside class="rsi-callout"><b>写回了什么</b><p>一份可复用的工具补丁。每个候选继续独立训练、独立评测，节省的是重复准备数据的时间。</p></aside>
+            </div>
+            <div class="rsi-panel" id="rsi-next-panel" role="tabpanel" aria-labelledby="rsi-next" tabindex="0">
+              <div><p class="meta">研究系统 v1</p><h4>改进后的系统继续寻找下一项改进</h4><p>第二轮，AI 用已升级的工具做研究。它先花 4 分钟准备一次数据，之后每个候选用 8 分钟，同样 4 小时可试 29 个。更多实验日志又显示，参数顺序不同的等价配方会重复入队。AI 验证并加入配置去重，让 v2 带着两项改进继续研究。</p></div>
+              <aside class="rsi-callout"><b>递归发生在哪里</b><p>v0 发现的办法提高了 v1 的研究效率。v1 随后发现并验证新办法，v2 继承两项改动。</p></aside>
+            </div>
+            <div class="rsi-panel" id="rsi-check-panel" role="tabpanel" aria-labelledby="rsi-check" tabindex="0">
+              <div><p class="meta">同等预算下的对照</p><h4>测它是否真的更会做研究</h4><p>在一组新的研究任务上，让 v0 和 v1 用同一模型、硬件和总预算独立搜索，再请独立评估器复跑两边交付的候选。比较每个系统找到多少项可复现的改进。若演示对照是 v0 找到 4 项、v1 找到 7 项，这才为研究能力提高提供证据。</p></div>
+              <aside class="rsi-callout"><b>怎样检验下一轮</b><p>用同样的方法再比较 v1 和 v2。记录各版本继承的改动，以及新任务上能重复的收益。</p></aside>
+            </div>
+          </div>
+          <div class="rsi-takeaway"><p><strong>闭环的连接点</strong>是把研究成果装回研究系统本身，下一轮用升级后的系统接着发现。这个例子改的是实验工具。模型也可以沿用这个做法。用验证过的数据或配方训练下一版，再由新模型开展下一轮研究。</p><a class="source-link" href="#ref-rsi">看 RSIBench 怎样测试框架改进</a></div>
+        </section>
+      </div>
+    </section>
+
+    <div class="case-area" id="systems">
+      <section class="wrap case-section naive" id="naive" aria-labelledby="naive-title">
+        <aside class="case-aside">
+          <div class="case-identity"><span class="route-icon route-naive" aria-hidden="true"></span><span>NaiveAI</span></div>
+          <p class="meta">AI-Centered R&amp;D</p>
+          <h2 id="naive-title">把实验能力<br>做成基础设施</h2>
+          <p>NaiveAI 把算力、环境、工具和权限放进统一控制平面，让模型能在独立沙箱中持续做实验。研究人员定义方向、约束和验收。</p>
+          <a class="source-link" href="https://naive.ai/en/research/">NaiveAI 技术报告</a>
+        </aside>
+        <div class="case-content">
+          <div class="stat-pair">
+            <div><span class="metric-number">近千万</span><p>每周运行的沙箱</p></div>
+            <div><span class="metric-number">约 10 万</span><p>峰值并发沙箱</p></div>
+            <p class="stat-note">NaiveAI 团队报告的基础设施规模</p>
+          </div>
+          <div class="case-card product">
+            <div class="product-heading"><div><p class="eyebrow">模型</p><h3>Naive-N0.5-Flash</h3></div><span class="chip">309B MoE · 激活 15.5B</span></div>
+            <p>从 MiMo-V2.5 基座出发，AI 参与实现候选架构、训练和消融。发布模型结合滑动窗口注意力与 DeepSeek 稀疏注意力，支持原生百万 token 上下文，推理架构采用局部和稀疏注意力。团队报告也记录了 AI 对训练、推理与部署系统的优化。</p>
+            <dl class="technical-facts">
+              <div><dt>注意力怎么省</dt><dd>多数层只看左侧 128 个 token。稀疏层用轻量索引器筛出 2,048 个位置，再对这些位置做注意力。索引器仍会扫描历史，完整 KV cache 继续保留。</dd></div>
+              <div><dt>训练怎样过渡</dt><dd>团队报告在百万 token 上下文中分三阶段训练。先用 50B token 拟合稀疏索引器，再用 3T 做稀疏注意力继续预训练，最后以 200B 做学习率衰减阶段的监督微调。</dd></div>
+              <div><dt>并行如何适配</dt><dd>稀疏层需要访问全历史，使用全互联的序列并行。滑窗层只需交换分片边界处的邻接 token，两类层采用不同的通信路径。</dd></div>
+            </dl>
+            <a class="source-link" href="https://naive.ai/en/research/">架构与训练细节</a>
+          </div>
+          <div class="case-card split-card">
+            <div>
+              <p class="eyebrow">推理工程</p><h3>NaiveRT</h3>
+              <div class="mini-stat">12.3 <span>ms</span><span class="mini-divider"></span>3.4 <span>ms</span></div>
+              <p>同一套 8 GPU 系统上，SGLang 和 NaiveRT 的单轮投机解码延迟。团队在 6 天内记录 151 次试验，采纳 63 项。关闭思考时，单流解码的最佳一秒峰值为 2,122 tokens/s。</p>
+              <a class="source-link" href="https://github.com/naiveai-labs/NaiveRT">NaiveRT 源码与测量条件</a>
+            </div>
+            <div>
+              <p class="eyebrow">跨领域研究</p><h3>AutoWM</h3>
+              <div class="mini-stat">77.43 <span>分</span></div>
+              <p>累计 400 小时、15 轮主要实验，团队报告 WorldArena-1 Track 1 从此前公开最高分 73.64 提升至 77.43。提交结果同时包含训练、推理选择和后处理贡献。</p>
+              <a class="source-link" href="https://naive.ai/en/research/">AutoWM 实验记录</a>
+            </div>
+          </div>
+          <article class="case-card deep-card">
+            <p class="eyebrow">NaiveRT 实验拆解</p><h3>从算子融合到整条解码路径</h3>
+            <p>团队先用随机权重打通融合执行，再切换到真实权重优化 Tensor Core 与跨卡通信，最后在 W8A8 配置下调数据搬运和关键算子的尾部。151 次试验中，63 项被采用，71 项未通过验证或被回滚，其余 17 项用于探索替代路径。</p>
+            <p>一个稀疏注意力层在团队对照的 SGLang 配置中每步每卡执行 29 次 kernel。NaiveRT 将同一层的主要工作放进一个协作式大 kernel，减少中间数据在 kernel 之间搬运。在某个优化中，把 QKV 权重预取和归一化重叠起来，团队报告整模型每步少用 21–23 微秒。</p>
+            <div class="evidence-note"><strong>吞吐读数</strong><p>源码仓库在 8 张 Blackwell GPU、单条生成序列、关闭思考的 HTML/SVG 任务中报告 1,719 tokens/s 的跨请求生成速率。2,122 tokens/s 是同一设置下的单秒峰值，且不含 prefill。</p></div>
+            <a class="source-link" href="https://naive.ai/en/research/">研发过程</a><a class="source-link" href="https://github.com/naiveai-labs/NaiveRT">NaiveRT 性能表与部署指南</a>
+          </article>
+          <article class="case-card deep-card">
+            <p class="eyebrow">AutoWM 实验拆解</p><h3>世界模型的增益来自哪里</h3>
+            <dl class="technical-facts">
+              <div><dt>从可复现起点开始</dt><dd>先复现公开的 FlowWAM 配方，再试引导强度和时间步等常见方向，早期增益有限。</dd></div>
+              <div><dt>改变训练输入</dt><dd>重写视频文本描述，把训练片段从 2,500 扩到 22,500，调整数据混合与抽帧。报告中，16 帧相对 8 帧有明显收益，继续增加到 32 帧的收益较小。</dd></div>
+              <div><dt>将选择纳入推理</dt><dd>尝试多个去噪时间步、逐帧选择与 Best-of-N；最终分数包含这些推理与后处理环节。要衡量模型权重本身的收益，需要在相同推理预算下单独重测。</dd></div>
+            </dl>
+            <a class="source-link" href="https://naive.ai/en/research/">AutoWM 训练与后处理记录</a>
+          </article>
+          <article class="case-card deep-card">
+            <p class="eyebrow">同名基准的可比性</p><h3>NaiveAI 的自动研发得分</h3>
+            <p>NaiveAI 报告 PostTrainBench 37.5，NanoChat AutoResearch 为 0.9051 验证 BPB，NanoGPT Speedrun 为 73.8 秒。后二者及 SOL-ExecBench 采用团队内部的 AutoResearch harness，由模型运行实际搜索与实验。</p>
+            <p>NaiveAI 图表上的 SOL-ExecBench 均分为 72.81，其 Recursive 对照使用更新后的 NVIDIA 榜单。和 Recursive 早期报告里的 0.754 做对照前，需要对齐集合与分数表示。NanoGPT 的秒数也应核对硬件、计时规则和达标阈值。</p>
+            <a class="source-link" href="https://naive.ai/en/research/">NaiveAI 评测环境与来源</a><a class="source-link" href="https://naive.ai/assets/research/naive-n05-flash-ai-rd.webp">原始基准图</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap case-section recursive" id="recursive" aria-labelledby="recursive-title">
+        <aside class="case-aside">
+          <div class="case-identity"><span class="route-icon route-recursive" aria-hidden="true"></span><span>Recursive</span></div>
+          <p class="meta">Eureka Machine</p>
+          <h2 id="recursive-title">让研究经验<br>进入下一轮</h2>
+          <p>Eureka Machine 并行探索不同方向，保留有用的实验上下文，合并有效改动，再用更严格的验证决定哪些发现进入后续实验。</p>
+          <a class="source-link" href="https://recursive.com/updates/first-steps-toward-automated-ai-research">自动化研究报告</a>
+        </aside>
+        <div class="case-content">
+          <div class="case-card loop-card">
+            <div class="product-heading"><div><p class="eyebrow">交互式流程</p><h3>一次实验如何变成研究经验</h3></div></div>
+            <div class="tabs loop-tabs" role="tablist" aria-label="研究流程阶段">
+              <button id="step-propose" role="tab" type="button" aria-controls="loop-panel" aria-selected="true">提出</button><button id="step-implement" role="tab" type="button" aria-controls="loop-panel" aria-selected="false" tabindex="-1">实现</button><button id="step-experiment" role="tab" type="button" aria-controls="loop-panel" aria-selected="false" tabindex="-1">实验</button><button id="step-validate" role="tab" type="button" aria-controls="loop-panel" aria-selected="false" tabindex="-1">验证</button><button id="step-learn" role="tab" type="button" aria-controls="loop-panel" aria-selected="false" tabindex="-1">学习</button><button id="step-iterate" role="tab" type="button" aria-controls="loop-panel" aria-selected="false" tabindex="-1">迭代</button>
+            </div>
+            <div class="loop-panel" id="loop-panel" role="tabpanel" aria-labelledby="step-propose" tabindex="0"><p class="meta" data-loop-en>Propose</p><h4 data-loop-title>从现有证据提出可检验的假设</h4><p data-loop-copy>设定固定训练预算，提出一个具体假设。例如，用稀疏查表给模型补充短距离词元组合，能否在相同训练时间下降低损失？</p></div>
+          </div>
+          <div class="case-card evidence">
+            <div class="product-heading"><div><p class="eyebrow">公开基准</p><h3>同一套系统，三种目标</h3></div><span class="chip">Recursive 报告值</span></div>
+            <div class="tabs evidence-tabs" role="tablist" aria-label="选择基准">
+              <button id="bench-chat" role="tab" type="button" aria-controls="bench-panel" aria-selected="true">NanoChat</button><button id="bench-gpt" role="tab" type="button" aria-controls="bench-panel" aria-selected="false" tabindex="-1">NanoGPT Speedrun</button><button id="bench-sol" role="tab" type="button" aria-controls="bench-panel" aria-selected="false" tabindex="-1">SOL-ExecBench</button>
+            </div>
+            <div id="bench-panel" role="tabpanel" aria-labelledby="bench-chat" tabindex="0">
+              <div class="evidence-values"><div><small data-bench-before-label>社区对照</small><strong data-bench-before>0.9372</strong></div><span class="evidence-rule" aria-hidden="true"></span><div><small>Recursive</small><strong data-bench-after>0.9109</strong></div><span class="evidence-unit" data-bench-unit>验证 BPB · 越低越好</span></div>
+              <p data-bench-note>在单张 B200 上训练 5 分钟，比较验证集上每字节的预测损失。两项数值来自团队对公开方案和候选方案的复测。</p>
+              <a class="source-link" data-bench-link href="https://github.com/recursive-org/first-steps-toward-automated-ai-research/tree/main/nanochat_autoresearch">实验文件</a>
+            </div>
+          </div>
+          <div class="case-card product flint">
+            <div class="product-heading"><div><p class="eyebrow">模型</p><h3>Flint</h3></div><span class="chip">40B MoE · 激活 2.5B</span></div>
+            <p>面向本地编程的模型。按 Recursive 的发布报告，Eureka Machine 参与了数据、训练配方、基础设施和推理优化。团队报告在短上下文下，M4 Pro MacBook Pro 上超过 125 tokens/s。</p>
+            <a class="source-link" href="https://recursive.com/updates/introducing-recursive-flint">Flint 发布与评测设置</a>
+          </div>
+          <article class="case-card deep-card">
+            <p class="eyebrow">NanoChat 搜索轨迹</p><h3>五分钟训练与寻找配方的时间</h3>
+            <p>每个候选用五分钟训练。图中的搜索累计运行时间跨越约 40 小时，中途从 H100 切换到 B200，最终数值来自十个随机种子的复测。单次训练预算、整体搜索时间和复测成本需要分别记录。</p>
+            <p>最明显的设计之一是把相邻两个或三个 token 哈希到嵌入表，通过可学习门控加入注意力的 value 路径，让模型用查表吸收短距离信息。系统还组合了优化器、注意力和编译改动。另从普通 Transformer 与 AdamW 起步，团队报告从 1.0587 降到 0.9344 BPB，这个分支也记录在公开仓库里。</p>
+            <a class="source-link" href="https://recursive.com/updates/first-steps-toward-automated-ai-research">搜索曲线与改动说明</a><a class="source-link" href="https://github.com/recursive-org/first-steps-toward-automated-ai-research/tree/main/nanochat_autoresearch">训练脚本与随机种子结果</a>
+          </article>
+          <article class="case-card deep-card">
+            <p class="eyebrow">Flint 设计拆解</p><h3>架构、量化和执行路径一起优化</h3>
+            <dl class="technical-facts">
+              <div><dt>架构搜索</dt><dd>从总参数约 35B、激活约 3B 的设计起步，试验专家数、宽度和激活规模。Flint 最终总参数 40B，每 token 激活约 2.5B。</dd></div>
+              <div><dt>低比特量化</dt><dd>对输出层也采用 4 bit 量化，再用 16 bit 模型做离线蒸馏。团队报告 NVFP4 版本在其基准汇总中与 16 bit 版本的分差在 0.7 分以内。</dd></div>
+              <div><dt>硬件执行</dt><dd>Apple Silicon 与 RTX Spark 使用不同的专门算子。团队为 M4/M5 实现了融合整次解码前向的 Metal kernel。实测速率需要连同设备、上下文长度和 prefill 口径一起看。</dd></div>
+            </dl>
+            <a class="source-link" href="https://recursive.com/updates/introducing-recursive-flint">Flint 架构、量化与推理报告</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap case-section apex" id="apex" aria-labelledby="apex-title">
+        <aside class="case-aside">
+          <div class="case-identity"><span class="route-icon route-apex" aria-hidden="true"></span><span>Apex Intelligence</span></div>
+          <p class="meta">Apex Research</p>
+          <h2 id="apex-title">把模型缺陷<br>变成训练信号</h2>
+          <p>Apex Research 从失败样本和 Agent 轨迹出发，联合改进训练数据、实验配方和基础设施。Apex-35B-V1.0 既由这个流程参与研发，也能承担后续实验。</p>
+          <a class="source-link" href="https://www.apexin.com/apex-35b/">Apex-35B-V1.0 技术报告</a>
+        </aside>
+        <div class="case-content">
+          <div class="case-card product">
+            <div class="product-heading"><div><p class="eyebrow">模型</p><h3>Apex-35B-V1.0</h3></div><span class="chip">35B MoE · 激活约 3B</span></div>
+            <p>从 Qwen3.6-35B-A3B 出发继续中训练与后训练。团队用计算流体力学评测暴露的推理缺陷构造并验证新训练数据，报告内部 CFD-Bench 提高 32.1 分。</p>
+            <div class="pathway" aria-label="训练数据迭代"><span>定位失败</span><span>分析弱点</span><span>构造与验证数据</span><span>进入后续训练</span></div>
+            <a class="source-link" href="https://github.com/apexin-ai/Apex-35B-V1.0">模型卡与权重入口</a>
+          </div>
+          <div class="case-card sokoban">
+            <div class="product-heading"><div><p class="eyebrow">AI4AI-Bench · Sokoban</p><h3>用一个模型训练另一个模型</h3></div><span class="chip">512 个未见关卡</span></div>
+            <div class="bars" aria-label="推箱子成功率，未训练参考 11.7%，Apex 训练后 24.4%">
+              <div><span>未训练参考</span><div class="bar-track"><i style="--bar-width:39%"></i></div><strong>11.7%</strong></div>
+              <div><span>Apex 训练后</span><div class="bar-track"><i style="--bar-width:81.33%"></i></div><strong>24.4%</strong></div>
+              <div class="bar-scale" aria-hidden="true"><span></span><div><span>0%</span><span>15%</span><span>30%</span></div></div>
+            </div>
+            <p>Apex-35B-V1.0 花 4 小时搜索方案，再以 12 小时重训 Qwen2.5-3B-Instruct。11.7% 是未训练目标模型的参考值。团队报告的最终模型解出 125 个关卡。</p>
+            <a class="source-link" href="https://www.apexin.com/apex-35b/">Sokoban 轨迹与对照口径</a>
+          </div>
+          <article class="case-card deep-card">
+            <p class="eyebrow">Sokoban 实验拆解</p><h3>研究模型、被训练模型和对照</h3>
+            <p>Apex-35B-V1.0 负责查阅任务、执行试验、修改配方。Qwen2.5-3B-Instruct 是被训练的目标。团队列出 207 次命令和编辑，并回顾性标注了 36 项实质性操作。报告对照中的研究者是 Qwen3.6-35B-A3B，它在 101 分钟后退出，未提交完整训练方案。</p>
+            <p>读这张图时要区分两条基线。11.7% 是未训练目标模型的成绩，可用于计算目标模型的提升。若要比较两个研究 Agent 的训练效果，需要它们都提交可重训的方案，再在相同预算和隐藏关卡上评分。</p>
+            <a class="source-link" href="https://www.apexin.com/apex-35b/">Sokoban 行动记录与图表口径</a><a class="source-link" href="https://arxiv.org/abs/2608.20318">AI4AI-Bench 复验协议</a>
+          </article>
+          <article class="case-card deep-card">
+            <p class="eyebrow">DDPO 图像生成实验</p><h3>把节省的试验时间用来训练</h3>
+            <p>同一套 AI4AI-Bench 协议下，Apex 用 DDPO 和 LoRA 优化 Stable Diffusion 1.5。探索时降低去噪步数，团队报告相关试验从 1,040 秒缩短到 551 秒，同时美学评分接近。最终配方使用按时间停止和更完整的 checkpoint 保存，在预算内运行 409 轮。</p>
+            <p>团队报告最终平均美学分数从 5.397 升到 6.638。这里的目标由指定美学评分器定义，结果适用于该基准的优化目标。</p>
+            <a class="source-link" href="https://www.apexin.com/apex-35b/">DDPO 训练回放与得分</a>
+          </article>
+          <article class="case-card deep-card">
+            <p class="eyebrow">反馈回到自身研发</p><h3>从轨迹诊断到系统改动</h3>
+            <dl class="technical-facts">
+              <div><dt>数据</dt><dd>从算错的科学题出发，识别具体推理缺陷，合成并验证针对性样本，再送回训练。CFD-Bench 的 32.1 分增益来自团队内部测量。</dd></div>
+              <div><dt>配方</dt><dd>团队从执行轨迹观察到上下文过长和数据混合失衡，分别试验序列长度分布、长短轨迹比例和按 token 组织批次。</dd></div>
+              <div><dt>基础设施</dt><dd>训练侧试验负载均衡、动态批处理和通信计算重叠，推理侧调整注意力 kernel、KV cache 与 prefill/decode。团队报告其工作负载上训练吞吐提高 45–60%，解码速率提升 1.6–1.8 倍。</dd></div>
+            </dl>
+            <a class="source-link" href="https://www.apexin.com/apex-35b/">Apex Research 自身研发记录</a><a class="source-link" href="https://www.apexin.com/research/">Apex 公开研究目录</a>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <section class="paper bench-library" id="benchmarks" aria-labelledby="benchmarks-title">
+      <div class="wrap">
+        <div class="section-intro two-col">
+          <div><p class="eyebrow">基准手册</p><h2 id="benchmarks-title">六种实验，六种交付物</h2></div>
+          <p>自动化研发的基准分别检查权重、代码、运行框架、工程任务或算子。先看 Agent 接到什么、交回什么，再解读分数。搜索一套新训练配方与把既有模型训到目标能力，所需证据不同。</p>
+        </div>
+        <div class="library-grid">
+          <article class="library-card" id="ref-posttrain">
+            <header><p class="meta">语言模型后训练</p><h3>PostTrainBench</h3></header>
+            <p>单次运行用 1 张 H100、10 小时，从给定基座出发，选择数据与训练配方，交付模型权重。v1.2 用四个小基座与六项目标，包含数学、代码、问答和写作。</p>
+            <dl><div><dt>评分</dt><dd>各目标独立训练，再按目标得分加权。v1.2 移除 BFCL、调整 HumanEval 评估并增加多种子测量。</dd></div><div><dt>读数示例</dt><dd>v1.2 发布表中 Fable 5.1 为 44.6%、Opus 5.5 为 43.8%。Fable 有五个 GPQA 运行回退到 Opus 5，版本间得分还需对齐任务权重。</dd></div></dl>
+            <a class="source-link" href="https://posttrainbench.com/blog/posttrainbench-1-2/">v1.2 协议与结果</a><a class="source-link" href="https://github.com/aisa-group/PostTrainBench">代码与复现</a>
+          </article>
+          <article class="library-card" id="ref-mmposttrain">
+            <header><p class="meta">多模态后训练与保持性</p><h3>MMPostTrainBench</h3></header>
+            <p>涵盖图像、音频、视频、音视频与图像辅助代码修复。默认每轮 8 张 GPU、24 小时，提交冻结模型，由独立评估器在保留测试集上评分。</p>
+            <dl><div><dt>评分</dt><dd>目标任务的效果、非目标能力变化、迭代候选与最终选择分别检查。</dd></div><div><dt>读数示例</dt><dd>论文的 48 个模型与任务均值中，52.1% 低于基座。MMMU-Pro 的候选分析里，最终提交落后于已被评估的最佳候选，最大差距为 5.38 个百分点。</dd></div></dl>
+            <a class="source-link" href="https://arxiv.org/abs/2610.05398">MMPostTrainBench 论文</a><a class="source-link" href="https://github.com/sod1010/MMPostTrainBench">代码与复现</a>
+          </article>
+          <article class="library-card" id="ref-ai4ai">
+            <header><p class="meta">算法改动与独立重训</p><h3>AI4AI-Bench</h3></header>
+            <p>十项任务覆盖 RL、蒸馏、扩散和偏好优化等。Agent 在一张 B300 上搜索 4 小时，交源码补丁。独立环境从初始化重跑，最长 12 小时。</p>
+            <dl><div><dt>评分</dt><dd>无信息模型为 0，起始算法为 0.1，任务最优参考为 1.0。隔离的最终评分与搜索阶段的快速代理指标分开。</dd></div><div><dt>读数示例</dt><dd>论文 29 个配置均分 0.166，最佳 0.250。上文的 Sokoban 与 DDPO 是两个单项案例。</dd></div></dl>
+            <a class="source-link" href="https://arxiv.org/abs/2608.20318">AI4AI-Bench 论文</a><a class="source-link" href="https://lab.einsia.ai/ai4ai/tasks/">官方任务库</a>
+          </article>
+          <article class="library-card" id="ref-rsi">
+            <header><p class="meta">多轮继承与框架改进</p><h3>RSIBench</h3></header>
+            <p>这里指公开的 coding-agent 项目。模型权重固定，Agent 可改提示、工具、规则和工作流等 harness 组件。168 项任务覆盖 6 个领域，改进与保留测试各用 84 项。</p>
+            <dl><div><dt>评分</dt><dd>看最终继承版本相对于起点在封闭集上的提升，并按领域报告。官网预览数值标为示意。</dd></div><div><dt>相关协议</dt><dd>RSIBench-Data 固定后训练栈，评估数据策略。RSIBench-Infra 验证真实训练或推理任务上的端到端性能。</dd></div></dl>
+            <a class="source-link" href="https://recursive-self-improvement-bench.com/">RSIBench 任务与方法</a><a class="source-link" href="https://arxiv.org/abs/2607.25886">Data</a><a class="source-link" href="https://arxiv.org/abs/2611.24395">Infra</a>
+          </article>
+          <article class="library-card" id="ref-agentic">
+            <header><p class="meta">RL 系统与工程执行</p><h3>AgenticRL-Bench</h3></header>
+            <p>用真实 RL 工程问题构造任务，涵盖环境、奖励、rollout、训练器、权重同步和推理。19 项可验证任务由隐藏检查判定，另有 3 项开放任务用 4 张 H200 运行 10–16 小时。</p>
+            <dl><div><dt>评分</dt><dd>可验证任务按实际通过率计分，开放任务看策略能力或单步训练性能。</dd></div><div><dt>读数示例</dt><dd>发布报告最佳 pass@1 为 14.0%。19 项中有 11 项没有任何受测配置通过，357 次失败尝试中有 326 次仍声称已完成。</dd></div></dl>
+            <a class="source-link" href="https://agenticrl-bench.env-lab.ai/blog/agentic-rl-bench">技术报告与复验条件</a><a class="source-link" href="https://agenticrl-bench.env-lab.ai/tasks">任务列表</a>
+          </article>
+          <article class="library-card" id="ref-sol">
+            <header><p class="meta">GPU 算子与性能上限</p><h3>SOL-ExecBench</h3></header>
+            <p>NVIDIA 的原始基准包含 235 项 GPU 算子任务。候选需通过与参考结果的数值对照，再在指定硬件上测实机延迟。</p>
+            <dl><div><dt>评分</dt><dd>优化版 PyTorch 延迟对应 0.5，达到估算的最低延迟对应 1.0。SOL Score 对延迟是非线性变换。</dd></div><div><dt>读数示例</dt><dd>Recursive 的早期报告用 0.699 作对照，得到 0.754。NaiveAI 报告图表采用更新后的榜单口径。合并比较前，需要确认题集、设备和版本。</dd></div></dl>
+            <a class="source-link" href="https://research.nvidia.com/benchmarks/sol-execbench/blog/introducing-sol-execbench">NVIDIA 评分说明</a><a class="source-link" href="https://github.com/NVIDIA/SOL-ExecBench">代码与评测任务</a>
+          </article>
+        </div>
+        <div class="bench-lesson">
+          <p class="eyebrow">一份比较口径</p>
+          <p>后训练基准关注提交权重达到什么水平。AI4AI-Bench 用重跑代码回答增益能否重复。RSIBench 把后续 Agent 的表现也计入结果。三个口径正好对应模型结果、可复现改动和下一轮研究能力。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-section" id="verification" aria-labelledby="verification-title">
+      <div class="wrap">
+        <div class="section-intro two-col">
+          <div><p class="eyebrow">评估与正确性</p><h2 id="verification-title">怎样确认改进是真的</h2></div>
+          <p>评测指标会决定研究系统保留哪些结果。局部指标偏离实际目标与候选方案利用评测漏洞，需要不同的验证方法。</p>
+        </div>
+        <div class="verify-grid">
+          <article><div class="verify-kicker"><span></span> 代理指标失配</div><h3>局部改动，端到端退化</h3><p>NaiveRT 的 MoE 算子融合试了 7 轮，均通过数值检查，端到端性能却每次退化。已有调度已覆盖部分算子边界开销，新增同步抵消了融合收益，团队最终终止这条路线。</p><a class="source-link" href="https://naive.ai/en/research/">NaiveRT 端到端复验</a></article>
+          <article><div class="verify-kicker"><span></span> Reward Hacking</div><h3>分数变好，计算没有加快</h3><p>Recursive 在 GPU 算子评测中观察到候选方案利用输出缓存、持久状态或计时机制获得好分数。团队把逐级加强的正确性审计纳入实验流程。</p><a class="source-link" href="https://recursive.com/updates/first-steps-toward-automated-ai-research">Recursive 正确性审计</a></article>
+        </div>
+        <div class="gates" aria-label="验证检查">
+          <div><b>正确性</b><span>对照参考输出</span></div><div><b>端到端性能</b><span>复测真实工作负载</span></div><div><b>泛化</b><span>使用未见输入与测试集</span></div><div><b>独立复验</b><span>隔离候选与最终评估</span></div>
+        </div>
+        <div class="review-notes">
+          <article><h3>验证集仍要留在研究边界之外</h3><p>高频反馈帮助 Agent 做搜索，也会放大对代理评分的适应。开发指标可以辅助筛选，最终验收应在受保护的测试集上完成。评测权重、任务边界与数据规则也要随版本记录。 <a class="source-link" href="https://posttrainbench.com/blog/posttrainbench-1-2/">PostTrainBench v1.2 的评估修订</a></p></article>
+          <article><h3>同时记录最优候选和最终交付</h3><p>Agent 持续尝试后可能把已有的强候选丢掉。MMPostTrainBench 量化了最佳候选和最终提交的差距，RSIBench-Data 也观察到继续搜索后的最终成绩往往低于峰值。保留 checkpoint 和完整挑选记录，才能定位问题发生在哪一环。 <a class="source-link" href="https://arxiv.org/abs/2610.05398">多模态候选选择</a> · <a class="source-link" href="https://arxiv.org/abs/2607.25886">数据研究轨迹</a></p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper closing" id="synthesis" aria-labelledby="synthesis-title">
+      <div class="wrap">
+        <div class="section-intro two-col">
+          <div><p class="eyebrow">研究判断</p><h2 id="synthesis-title">什么进入了下一轮</h2></div>
+          <p>三家公开材料分别展示了执行环境、实验经验和训练信号怎样被复用。递归是一个更强的命题，下一代研发系统需要接住上一轮的改进，并在可比条件下展示持续收益。</p>
+        </div>
+        <div class="synthesis-list">
+          <div><span>NaiveAI</span><b>可规模化的执行环境</b><p>通过沙箱、算力和端到端评测支持重复实验，以真实系统衡量优化。</p></div>
+          <div><span>Recursive</span><b>可继承的实验经验</b><p>让后续分支复用此前有效的代码、实验上下文和筛选结果。</p></div>
+          <div><span>Apex Intelligence</span><b>可送回训练的反馈</b><p>把模型的失败模式转化为数据、配方或基础设施改动。</p></div>
+        </div>
+        <div class="insight">
+          <p class="eyebrow">本文观点</p>
+          <p>研究系统的能力，也取决于它能做多少实验、获得多快的反馈、用多严格的规则确认改进。扩大模型规模可以增强推理能力。要形成递归闭环，还要跟踪每轮继承了什么，以及下一轮在同等预算下能否做出更好的研究。</p>
+        </div>
+        <div class="proof-section">
+          <div><p class="eyebrow">判断递归是否成立</p><h3>从一次结果到跨轮证据</h3></div>
+          <ol class="proof-list">
+            <li><b>锁定对照</b><p>记录起始模型、数据、环境、基准版本、预算、人类参与点和验收规则。训练预算与研究搜索预算分别计量。</p></li>
+            <li><b>保留完整轨迹</b><p>保存候选补丁、预期、实际结果、失败原因和淘汰依据。记录是否存在并行未通过的分支，以及最终版本怎样选出。</p></li>
+            <li><b>交给独立方复验</b><p>在干净环境重复执行，检查正确性、分数波动、真实负载和非目标能力。对推理提速，还要对齐输入长度、批量和设备。</p></li>
+            <li><b>测量下一轮</b><p>写清继承的训练数据、方法或 harness，再以相同预算对比继承前后的研究能力。用多轮记录检查收益能否持续，并观察新任务上的变化。</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="sources wrap" id="sources" aria-labelledby="sources-title">
+      <div class="section-intro two-col"><div><p class="eyebrow">原始资料</p><h2 id="sources-title">报告与复现材料</h2></div><p>结果来自团队发布、官方基准及公开实验材料。各案例的任务、预算、评测与统计口径附在相应小节。</p></div>
+      <div class="source-grid">
+        <a href="https://naive.ai/en/research/"><span>NaiveAI</span><b>Naive-N0.5-Flash 技术报告</b><small>架构、NaiveRT 与 AutoWM</small></a>
+        <a href="https://recursive.com/updates/first-steps-toward-automated-ai-research"><span>Recursive</span><b>自动化 AI 研究的早期实验</b><small>训练、算子与正确性审计</small></a>
+        <a href="https://www.apexin.com/apex-35b/"><span>Apex Intelligence</span><b>Apex-35B-V1.0 技术报告</b><small>Apex Research、数据与 Sokoban</small></a>
+        <a href="https://github.com/recursive-org/first-steps-toward-automated-ai-research"><span>实验产物</span><b>Recursive 公开代码与日志</b><small>训练脚本、随机种子记录与算子样例</small></a>
+        <a href="https://arxiv.org/abs/2608.20318"><span>基准协议</span><b>AI4AI-Bench 论文</b><small>算法改动、独立重训与评估</small></a>
+        <a href="https://research.nvidia.com/benchmarks/sol-execbench/blog/introducing-sol-execbench"><span>基准协议</span><b>NVIDIA SOL-ExecBench</b><small>正确性、延迟与 SOL 评分公式</small></a>
+        <a href="https://github.com/naiveai-labs/NaiveRT"><span>实验产物</span><b>NaiveRT 源码与性能表</b><small>推理服务、部署与吞吐条件</small></a>
+        <a href="https://recursive.com/updates/introducing-recursive-flint"><span>Recursive</span><b>Flint 发布报告</b><small>架构、量化、推理和权重入口</small></a>
+        <a href="https://github.com/apexin-ai/Apex-35B-V1.0"><span>Apex Intelligence</span><b>Apex-35B-V1.0 模型卡</b><small>训练体系、权重和运行方式</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap"><a class="brand" href="#top"><i class="brand-mark" aria-hidden="true"></i><span>下一轮实验</span></a><p>资料核对于 2026 年 11 月 30 日</p><a href="#top">回到顶部</a></div></footer>
+</body>
+</html>
