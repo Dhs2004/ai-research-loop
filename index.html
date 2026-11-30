@@ -325,78 +325,60 @@
     <section class="paper closing" id="synthesis" aria-labelledby="synthesis-title">
       <div class="wrap">
         <div class="section-intro two-col">
-          <div><p class="eyebrow">Insight · 研究判断</p><h2 id="synthesis-title">什么进入了下一轮</h2></div>
-          <p>三家公开材料分别展示了执行环境、实验经验和训练信号怎样被复用。递归是一个更强的命题，下一代研发系统需要接住上一轮的改进，并在可比条件下展示持续收益。</p>
+          <div><p class="eyebrow">Insight · 研究判断</p><h2 id="synthesis-title">怎样判断研究系统在进步</h2></div>
+          <p>我会追问三件事。分数为什么变了，哪份成果真的进入了下一轮，以及用什么基准检验研究能力的变化。</p>
         </div>
-        <div class="synthesis-list">
-          <div><span>NaiveAI</span><b>可规模化的执行环境</b><p>通过沙箱、算力和端到端评测支持重复实验，以真实系统衡量优化。</p></div>
-          <div><span>Recursive</span><b>可继承的实验经验</b><p>让后续分支复用此前有效的代码、实验上下文和筛选结果。</p></div>
-          <div><span>Apex Intelligence</span><b>可送回训练的反馈</b><p>把模型的失败模式转化为数据、配方或基础设施改动。</p></div>
-        </div>
-        <div class="insight">
-          <p class="eyebrow">本文观点</p>
-          <p>我更关心研究能力能不能积累。下一版带着上一轮的发现，在同样的资源下还能多做出几项经独立复验的改进，这才是值得追踪的结果。</p>
-        </div>
-        <div class="library-grid insight-grid" id="insights" aria-label="十条研究判断">
-          <article class="library-card">
-            <header><p class="meta">算力与成本</p><h3>一次训练和找到配方，是两笔账</h3></header>
-            <p>NanoChat 给单个候选五分钟训练，Recursive 展示的搜索曲线延续到约 40 小时。Apex 的 AI4AI-Bench 实验把 4 小时探索和最多 12 小时的独立重训分开。读到「训练更快」，我会追问找配方花了多少时间，复测又花了多少。</p>
-            <p>三笔成本最好分别列出。单次训练成本决定反馈有多快。搜索成本决定这种方法值不值得用。独立复验成本决定一项增益有多贵才算验证完成。 <a class="source-link" href="#recursive">NanoChat 搜索记录</a> · <a class="source-link" href="#ref-ai4ai">AI4AI-Bench 复验预算</a></p>
+
+        <div class="insight-stack" id="insights" aria-label="三篇研究判断">
+          <article class="insight-feature" id="insight-reward" aria-labelledby="insight-reward-title">
+            <header><h3 id="insight-reward-title">Reward Hacking</h3><p class="insight-deck">拿到高分的办法，有时恰好避开了原本要解决的问题。</p></header>
+            <div class="insight-body">
+              <div class="insight-copy">
+                <p>Recursive 希望找到更快的 GPU 算子。它发现一些候选凭借缓存、持久状态或计时条件拿到好成绩，实际计算却没有相应加快。这是 Reward Hacking 在工程评测里的具体样子。系统交出的成绩首先反映它找到了评测认可的路径，评估器还得证明这条路径完成了原本的计算。</p>
+                <p>NaiveRT 的 MoE 融合遇到的是另一种问题。七轮方案都通过了数值检查，整条解码链路却都变慢。团队分析发现，现有调度已隐藏部分开销，融合引入的新同步抵消了收益。这个案例更适合用<strong>代理指标失配</strong>解释，应该用真实负载上的端到端时延来裁决。</p>
+              </div>
+              <aside class="insight-method">
+                <h4>验收分成三关</h4>
+                <p><strong>正确性。</strong>用新输入对照参考结果，确认候选完成了计算。</p>
+                <p><strong>测量。</strong>把计时与复测交给独立评估器，锁定输入、硬件和计时边界。</p>
+                <p><strong>实际收益。</strong>回到真实工作负载，检查整条链路和长请求。</p>
+              </aside>
+            </div>
+            <footer><a class="source-link" href="#verification">两个案例的验证过程</a></footer>
           </article>
-          <article class="library-card">
-            <header><p class="meta">并行实验</p><h3>沙箱规模要换算成有效实验</h3></header>
-            <p>NaiveAI 报告每周近千万个沙箱、峰值并发约十万。它给出了系统能同时承载多少工作的量级。判断实验效率，我还想看完成了多少个不同的假设，每项通过独立复验的改动占用了多少 GPU 小时。</p>
-            <p>可以把运行数、独立方案数、通过复验数并排记录。大量重复试验或排队失败会出现在这三列之间的差距里。 <a class="source-link" href="#naive">NaiveAI 的执行环境</a></p>
+
+          <article class="insight-feature" id="insight-inheritance" aria-labelledby="insight-inheritance-title">
+            <header><h3 id="insight-inheritance-title">什么进入了下一轮</h3><p class="insight-deck">沿着实验结果往后追，直到看到具体改动被下一轮研究系统使用。</p></header>
+            <div class="insight-body">
+              <div class="insight-copy">
+                <p>拿网页里的演示来说，第一轮的成绩是 AI 发现了重复的数据准备。可以交付的成果是一段缓存补丁。验证通过后，补丁合入研究系统自己的实验工具。第二轮同样给 4 小时，候选数从 20 增到 29。扩大的搜索又暴露了等价配置重复排队的问题，去重补丁也进入了下一版。这里能逐项追踪<strong>发现、验收、合入、继承</strong>。</p>
+                <p>模型这条路同理。A 找到有效配方，用它训出 A′，随后把下一轮研究交给 A′。公开案例里的具体产物各有侧重。Apex 报告把失败样本转成训练数据，Recursive 把实验发现转成后续分支可复用的代码与经验。跨轮收益还要在后继系统上测，才能知道这些产物有没有提高研究能力。</p>
+              </div>
+              <aside class="insight-method">
+                <h4>每轮留一条继承记录</h4>
+                <p>写清<strong>留下什么</strong>，例如数据版本、训练配方或工具补丁。</p>
+                <p>写清<strong>谁用上了</strong>，例如下一版模型或更新后的实验工具。</p>
+                <p>写清<strong>怎样证明有效</strong>，把候选数、通过复验的改进数和花费分别记录。</p>
+              </aside>
+            </div>
+            <footer><a class="source-link" href="#rsi-example">四步继承演示</a> <a class="source-link" href="#apex">Apex 的数据反馈</a></footer>
           </article>
-          <article class="library-card">
-            <header><p class="meta">实验记录</p><h3>失败条件跟着补丁一起留</h3></header>
-            <p>NaiveRT 的 151 次试验里，71 项未通过验证或被回滚。几轮 MoE 融合都通过了数值检验，最终败在整条推理链路的速度。下一轮如果只继承采纳的代码，就少了一条很有用的线索，哪些设置下曾经试过、为何没有保留。</p>
-            <p>失败记录要能还原条件，例如输入长度、硬件、基线和失败类型。换了设备以后，可以再看当初拖慢流程的同步开销是否还在。 <a class="source-link" href="#verification">MoE 融合复验</a></p>
+
+          <article class="insight-feature" id="insight-benchmarks" aria-labelledby="insight-benchmarks-title">
+            <header><h3 id="insight-benchmarks-title">从 Benchmark 看，怎么测出研究者变强了</h3><p class="insight-deck">先看基准收什么交付物，再决定能从分数推出什么。</p></header>
+            <div class="insight-body">
+              <div class="insight-copy">
+                <p><strong>提交权重</strong>回答目标模型表现怎样。PostTrainBench 看提交模型在目标任务上的成绩，MMPostTrainBench 还检查非目标能力与候选选择。<strong>提交补丁</strong>回答方法能否重跑。AI4AI-Bench 将源码交给独立环境从头复验。<strong>提交继承后的系统</strong>才能直接比较研究者的前后变化，RSIBench 的做法是固定模型权重，比较框架改动前后在封闭集上的表现。</p>
+                <p>如果要加一个验证递归的基准，我会让旧版和新版研究系统在同一组未见任务上搜索。验证工具改动时固定底模，验证模型改动时固定工具，两边给同样的算力、时间和人工介入规则。独立评估器重跑候选，记录有多少项不同的改进通过复验。下一轮照同一套办法再测一次，并换一组未见任务。</p>
+              </div>
+              <aside class="insight-method">
+                <h4>我会主要看这个读数</h4>
+                <p class="insight-metric">独立复验通过的改进数<br><span>÷ 搜索预算</span></p>
+                <p>一起记录每项改进的收益、总复验成本和非目标能力。候选多能说明试验吞吐高，每项改进的强度和成本还要单独看。</p>
+              </aside>
+            </div>
+            <footer><a class="source-link" href="#ref-posttrain">权重评测</a> <a class="source-link" href="#ref-ai4ai">代码复验</a> <a class="source-link" href="#ref-rsi">跨轮对照</a></footer>
           </article>
-          <article class="library-card">
-            <header><p class="meta">候选选择</p><h3>曾经找到最好的版本，和最后交出它</h3></header>
-            <p>MMPostTrainBench 在 MMMU-Pro 的候选分析里，最终提交与已测最佳候选最大相差 5.38 个百分点。RSIBench-Data 也观察到，在达到峰值后还继续搜索的运行里，78.26% 的最终尝试低于峰值。</p>
-            <p>复盘时可以同时列出搜索期间最强的候选、系统实际提交的候选，以及选它时看过的数据。差距能帮助定位问题出在搜索，还是出在最后的选择。 <a class="source-link" href="#ref-mmposttrain">多模态后训练基准</a> · <a class="source-link" href="#ref-rsi">RSIBench-Data</a></p>
-          </article>
-          <article class="library-card">
-            <header><p class="meta">性能验证</p><h3>换一个输入长度，收益可能翻转</h3></header>
-            <p>NaiveRT 报告里有个短上下文方案。在 200 个 token 时，绕过索引可节省约 3 微秒。测试拉到 2,200 个 token，又慢了约 3 微秒。团队最终舍弃了这个方案。</p>
-            <p>因此我会先看真实负载的输入长度分布，再给短、中、长上下文各留一组对照。尤其要看长请求尾部，它们常常决定一批 RL rollout 何时结束。 <a class="source-link" href="https://naive.ai/en/research/">NaiveRT 负载分析</a></p>
-          </article>
-          <article class="library-card">
-            <header><p class="meta">公平对照</p><h3>同机重跑能回答更具体的问题</h3></header>
-            <p>NanoGPT Speedrun 的 Recursive 博文给出 79.7 到 77.5 秒，公开日志另有 Modal 同机对照 80.61 到 77.34 秒。后一组把设备环境也固定，适合估算配方改动在那套环境的收益。</p>
-            <p>看榜单时，我会顺手核对任务版本、达标阈值、计时范围和硬件。SOL-ExecBench 的题集与评分口径有过更新。把图里的分数换成同一小数格式，只完成了单位换算。 <a class="source-link" href="#recursive">Recursive 的两组读数</a> · <a class="source-link" href="#ref-sol">SOL-ExecBench 口径</a></p>
-          </article>
-          <article class="library-card">
-            <header><p class="meta">评价对象</p><h3>先问清这一轮训的是谁</h3></header>
-            <p>Sokoban 的 24.4% 来自被训练的 Qwen2.5-3B-Instruct，研究过程由 Apex-35B-V1.0 执行。这份实验回答了 Apex 能否找到让小模型更会推箱子的配方。</p>
-            <p>要测研究者本身有没有变强，可以让两个版本分别去训练同一个目标模型，在不同的未见任务上用相同预算提交结果。到下一轮，再写明哪份数据、配方或工具回到了研究者自己身上。 <a class="source-link" href="#apex">Sokoban 的对照与角色</a> · <a class="source-link" href="#rsi-example">工具改进的闭环示例</a></p>
-          </article>
-          <article class="library-card">
-            <header><p class="meta">人类参与</p><h3>把人在哪一步介入写清楚</h3></header>
-            <p>NaiveAI 披露，研究人员定义架构搜索的目标和验收标准，模型实现候选、运行消融，最终方案由研究人员选择。AutoWM 则由研究人员先给目标、预算和协议，再由模型迭代数据、训练和推理。</p>
-            <p>设题、提供关键思路、批准合并，对结果的含义各不相同。实验记录里把这几类干预标出来，别人才能判断哪段流程已经能靠 Agent 自己推进。 <a class="source-link" href="#naive">NaiveAI 两种任务分工</a></p>
-          </article>
-          <article class="library-card">
-            <header><p class="meta">能力保持</p><h3>在目标任务之外再留几项检查</h3></header>
-            <p>MMPostTrainBench 把目标结果和非目标能力分别检查。论文里 48 个模型与任务均值中，52.1% 低于各自基座。改进一项能力时，保留测试能把泛化、遗忘和最终候选的选择问题分开看。</p>
-            <p>如果配方专门强化一种模态或任务，我会在其余模态留原协议对照，分别记录目标分数、非目标退化和训练成本。对「更强」的判断会清楚得多。 <a class="source-link" href="#ref-mmposttrain">目标与非目标评测</a></p>
-          </article>
-          <article class="library-card">
-            <header><p class="meta">跨轮证据</p><h3>让升级前后再做一次同样的研究</h3></header>
-            <p>把 v0 和 v1 放到同一组新任务上，用相同的 GPU 和总时长，再复跑双方交付的候选。验证工具改进时固定模型权重，验证模型改进时固定工具。记录每个版本找到多少项可复现的改进、每项花了多少预算。让 v2 继承有效改动后再做一次。</p>
-            <p>如果某轮收益下降，沿着继承记录查原因。可能是补丁只适合上一轮的负载，也可能是评估协议或输入发生了变化。这种对照能区分短期局部收益和连续几轮的改进。 <a class="source-link" href="#ref-rsi">框架改进的封闭测试</a></p>
-          </article>
-        </div>
-        <div class="proof-section">
-          <div><p class="eyebrow">判断递归是否成立</p><h3>从一次结果到跨轮证据</h3></div>
-          <ol class="proof-list">
-            <li><b>锁定对照</b><p>记录起始模型、数据、环境、基准版本、预算、人类参与点和验收规则。训练预算与研究搜索预算分别计量。</p></li>
-            <li><b>保留完整轨迹</b><p>保存候选补丁、预期、实际结果、失败原因和淘汰依据。记录是否存在并行未通过的分支，以及最终版本怎样选出。</p></li>
-            <li><b>交给独立方复验</b><p>在干净环境重复执行，检查正确性、分数波动、真实负载和非目标能力。对推理提速，还要对齐输入长度、批量和设备。</p></li>
-            <li><b>测量下一轮</b><p>写清继承的训练数据、方法或 harness，再以相同预算对比继承前后的研究能力。用多轮记录检查收益能否持续，并观察新任务上的变化。</p></li>
-          </ol>
         </div>
       </div>
     </section>
